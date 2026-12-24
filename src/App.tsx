@@ -20,6 +20,7 @@ import NotFound from "./pages/NotFound.tsx";
 import ArticlesLayout from "./pages/ArticlesLayout";
 import Articles from "./pages/Articles";
 import Article from "./pages/Article";
+import SiteLayout from "./pages/SiteLayout";
 
 const queryClient = new QueryClient();
 
@@ -64,11 +65,13 @@ const App = () => (
         <ScrollToRoutePosition />
         <GtmRouteTracker />
         <Routes>
+          <Route element={<SiteLayout />}>
           <Route path="/" element={<Index />} />
           <Route path="/articles" element={<ArticlesLayout />}><Route index element={<Articles />} /><Route path=":slug" element={<Article />} /></Route>
           <Route path="/websites" element={<Websites />} />
           <Route path="/payments" element={<Payments />} />
           <Route path="/book" element={<Book />} />
+          </Route>
           <Route path="/checkout/return" element={<CheckoutReturn />} />
           <Route path="/checkout/:priceId" element={<Checkout />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

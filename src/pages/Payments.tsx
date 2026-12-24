@@ -1,5 +1,3 @@
-import { ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
 import PayPalButton from "@/components/PayPalButton";
 import bethHeadshot from "@/assets/beth-headshot.jpg";
 import SEO from "@/components/SEO";
@@ -12,17 +10,7 @@ const Payments = () => {
         description="Securely submit payment to Beth Frankos Freelance LLC via PayPal."
         path="/payments"
       />
-      <header className="py-6 px-6">
-        <div className="max-w-3xl mx-auto">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm font-body text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to home
-          </Link>
-        </div>
-      </header>
+
 
       <main className="flex-1 flex items-center justify-center px-6 py-16">
         <div className="max-w-md w-full text-center">

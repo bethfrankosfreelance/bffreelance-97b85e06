@@ -4,9 +4,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { authenticateCronRequest } from '../_shared/cron-auth.ts';
-import { initialMonths, localClock, isMonthlyWindow, publicationDate, validateBody, pauseForFailure } from './rules.ts';
+import { initialMonths, localClock, isMonthlyWindow, articleRelease, validateBody, pauseForFailure } from './rules.ts';
 import { business, briefFor } from './briefs.ts';
-const inputSchema = z.discriminatedUnion('action', [z.object({action:z.literal('monthly')}).strict(), z.object({action:z.literal('prepare'),month:z.enum(['2027-01','2027-02','2027-03'])}).strict()]);
+const inputSchema = z.discriminatedUnion('action', [z.object({action:z.literal('monthly')}).strict(), z.object({action:z.literal('launch')}).strict(), z.object({action:z.literal('prepare'),month:z.enum(['2027-01','2027-02','2027-03'])}).strict()]);
 const articleSchema = z.object({title:z.string().min(20).max(120),slug:z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(140),excerpt:z.string().min(60).max(260),seo_description:z.string().min(70).max(170),sections:z.array(z.object({heading:z.string().min(3).max(120),paragraphs:z.array(z.string().min(30).max(3000)).min(1).max(5)})).min(4).max(9),checklist:z.array(z.string().min(15).max(350)).min(4).max(8)});
 const outputSchema = { type:'object', additionalProperties:false, properties:{title:{type:'string'},slug:{type:'string'},excerpt:{type:'string'},seo_description:{type:'string'},sections:{type:'array',items:{type:'object',additionalProperties:false,properties:{heading:{type:'string'},paragraphs:{type:'array',items:{type:'string'}}},required:['heading','paragraphs']}},checklist:{type:'array',items:{type:'string'}}},required:['title','slug','excerpt','seo_description','sections','checklist'] };
 const json = (value: unknown,status=200) => new Response(JSON.stringify(value),{status,headers:{...corsHeaders,'Content-Type':'application/json'}});
@@ -17,8 +17,8 @@ Deno.serve(async req => {
  const parsed=inputSchema.safeParse(await req.json().catch(()=>null)); if(!parsed.success) return json({error:'Invalid article task'},400);
  const now=new Date(); const action=parsed.data;
  if(action.action==='monthly' && !isMonthlyWindow(now)) return json({status:'outside publication window'});
- const month=action.action==='prepare'?action.month:localClock(now).month;
- if(month<'2027-01') return json({status:'not started'});
+ const month=action.action==='launch'?'2026-12':action.action==='prepare'?action.month:localClock(now).month;
+ if(action.action!=='launch' && month<'2027-01') return json({status:'not started'});
  const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
  const {data:control,error:controlError}=await db.from('article_automation').select('paused').eq('id',true).single();
  if(controlError) return json({error:'Publication state unavailable'},503);
@@ -50,8 +50,8 @@ Deno.serve(async req => {
    const article=articleSchema.parse(JSON.parse(result));
    const content={sections:article.sections,checklist:article.checklist};
    validateBody(content,(previous??[]).map(a=>JSON.stringify(a.content)));
-   const publishAt=publicationDate(month);
-   const {error:saveError}=await db.rpc('finish_article_month',{p_article:{month,slug:article.slug,title:article.title,excerpt:article.excerpt,seo_description:article.seo_description,content,publish_at:publishAt,status:action.action==='monthly'&&new Date(publishAt)<=now?'published':'scheduled'}});
+   const {publishAt,status}=articleRelease(action.action,month,now);
+   const {error:saveError}=await db.rpc('finish_article_month',{p_article:{month,slug:article.slug,title:article.title,excerpt:article.excerpt,seo_description:article.seo_description,content,publish_at:publishAt,status}});
    if(saveError) throw saveError;
    send({status:'completed',month,title:article.title});
   } catch(error) {

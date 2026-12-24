@@ -11,6 +11,10 @@ export function publicationDate(month: string) {
   const novemberStandard = month.endsWith('-11') && new Date(`${month}-01T12:00:00Z`).getUTCDay() === 0;
   return `${month}-01T${winter || novemberStandard ? '14' : '13'}:11:00.000Z`;
 }
+export function articleRelease(action: 'monthly' | 'prepare' | 'launch', month: string, now: Date) {
+  const publishAt = action === 'launch' ? now.toISOString() : publicationDate(month);
+  return { publishAt, status: action !== 'prepare' && new Date(publishAt) <= now ? 'published' : 'scheduled' };
+}
 export function canPublish(status: string, publishAt: string, now: Date) { return status === 'published' && new Date(publishAt) <= now; }
 export function pauseForFailure(status?: number, unknown = false) { return unknown || status === 402 || status === 403 || status === 429; }
 export interface ArticleBody { sections: { heading: string; paragraphs: string[] }[]; checklist: string[]; }

@@ -1,7 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
-import { canPublish, isMonthlyWindow, localClock, publicationDate, pauseForFailure, validateBody } from '../../supabase/functions/monthly-articles/rules';
+import { articleRelease, canPublish, isMonthlyWindow, localClock, publicationDate, pauseForFailure, validateBody } from '../../supabase/functions/monthly-articles/rules';
 import { authenticateCronRequest } from '../../supabase/functions/_shared/cron-auth';
 describe('monthly article rules',()=>{
+ it('publishes the December launch at its actual date',()=>{const now=new Date('2026-12-24T09:15:00Z');expect(articleRelease('launch','2026-12',now)).toEqual({publishAt:'2026-12-24T09:15:00.000Z',status:'published'});});
+ it('keeps January through March preparations scheduled after the December launch',()=>{const now=new Date('2026-12-24T09:15:00Z');for(const month of ['2027-01','2027-02','2027-03']) {const release=articleRelease('prepare',month,now);expect(release.status).toBe('scheduled');expect(canPublish(release.status,release.publishAt,now)).toBe(false);}});
+
  it('keeps scheduled and future articles private',()=>{const now=new Date('2027-01-01T14:11:00Z');expect(canPublish('scheduled','2027-01-01T14:11:00Z',now)).toBe(false);expect(canPublish('published','2027-02-01T14:11:00Z',now)).toBe(false);expect(canPublish('published','2027-01-01T14:11:00Z',now)).toBe(true);});
  it('publishes at nine local time in winter and summer',()=>{expect(publicationDate('2027-01')).toBe('2027-01-01T14:11:00.000Z');expect(publicationDate('2027-07')).toBe('2027-07-01T13:11:00.000Z');expect(publicationDate('2027-11')).toBe('2027-11-01T13:11:00.000Z');expect(isMonthlyWindow(new Date('2027-07-01T13:11:00Z'))).toBe(true);expect(isMonthlyWindow(new Date('2027-07-01T14:11:00Z'))).toBe(false);expect(isMonthlyWindow(new Date('2027-01-02T14:11:00Z'))).toBe(false);});
  it('uses the New York month at UTC month boundaries',()=>{expect(localClock(new Date('2027-02-01T01:00:00Z')).month).toBe('2027-01');});
