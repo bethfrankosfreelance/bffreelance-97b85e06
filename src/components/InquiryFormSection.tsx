@@ -12,12 +12,11 @@ const schema = z.object({
 });
 
 const needOptions = [
-  "A new website",
-  "A website refresh",
-  "Ongoing website updates or webmaster support",
-  "Integrations and functionality",
-  "Business strategy or launch support",
-  "I'm not sure yet",
+  "Operations & AI Readiness Audit",
+  "Systems & Workflow Sprint",
+  "Fractional Operations / Strategic Support",
+  "Website & Automated Client Intake Build",
+  "Not sure yet — let's diagnose it",
 ];
 
 const nextOptions = [
