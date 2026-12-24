@@ -7,7 +7,7 @@ interface SEOProps {
   jsonLd?: object;
 }
 
-const SITE = "https://bffreelance.lovable.app";
+const SITE = "https://bffreelance.org";
 
 const SEO = ({ title, description, path, jsonLd }: SEOProps) => {
   const url = `${SITE}${path}`;

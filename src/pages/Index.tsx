@@ -20,8 +20,8 @@ const Index = () => {
   return (
     <main>
       <SEO
-        title="Beth Frankos Freelance — Fix the systems behind your growth"
-        description="Operations consulting for small businesses, contractors, and nonprofits. Streamline processes, reduce bottlenecks, and build systems that scale."
+        title="Operations & AI Consulting | Beth Frankos"
+        description="Operations consulting, workflow automation, and practical AI for small businesses. Reduce bottlenecks with Beth Frankos. Book an Operations Audit."
         path="/"
       />
       <AnnouncementBar />
