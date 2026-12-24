@@ -1,3 +1,5 @@
 # Open tasks
 
-No open tasks for Google Search Console setup. Ownership is verified, the property is added, and Google accepted the four-page sitemap.
+- Publish the initial Articles section only after approval, then verify the live listing and sitemap.
+
+January–March 2027 articles are prepared with AI Gateway and scheduled. Monthly publication is configured; later months generate automatically. Desktop/mobile checks and publication/privacy tests passed.

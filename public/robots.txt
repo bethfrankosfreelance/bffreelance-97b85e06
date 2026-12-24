@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bffreelance.org/sitemap.xml
+
+Sitemap: https://bffreelance.org/articles-sitemap.xml

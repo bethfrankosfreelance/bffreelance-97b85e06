@@ -17,6 +17,9 @@ import Book from "./pages/Book.tsx";
 import Checkout from "./pages/Checkout.tsx";
 import CheckoutReturn from "./pages/CheckoutReturn.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import ArticlesLayout from "./pages/ArticlesLayout";
+import Articles from "./pages/Articles";
+import Article from "./pages/Article";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +65,7 @@ const App = () => (
         <GtmRouteTracker />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/articles" element={<ArticlesLayout />}><Route index element={<Articles />} /><Route path=":slug" element={<Article />} /></Route>
           <Route path="/websites" element={<Websites />} />
           <Route path="/payments" element={<Payments />} />
           <Route path="/book" element={<Book />} />

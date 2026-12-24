@@ -14,13 +14,103 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      article_automation: {
+        Row: {
+          id: boolean
+          paused: boolean
+          reason: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          paused?: boolean
+          reason?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          paused?: boolean
+          reason?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      article_jobs: {
+        Row: {
+          error: string | null
+          gateway_log_id: string | null
+          lease_until: string
+          month: string
+          state: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          error?: string | null
+          gateway_log_id?: string | null
+          lease_until?: string
+          month: string
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          error?: string | null
+          gateway_log_id?: string | null
+          lease_until?: string
+          month?: string
+          state?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      articles: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          excerpt: string
+          id: string
+          month: string
+          publish_at: string
+          seo_description: string
+          slug: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          excerpt: string
+          id?: string
+          month: string
+          publish_at: string
+          seo_description: string
+          slug: string
+          status?: string
+          title: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          excerpt?: string
+          id?: string
+          month?: string
+          publish_at?: string
+          seo_description?: string
+          slug?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_article_month: { Args: { p_month: string }; Returns: boolean }
+      finish_article_month: { Args: { p_article: Json }; Returns: string }
     }
     Enums: {
       [_ in never]: never

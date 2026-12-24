@@ -1,0 +1,5 @@
+CREATE FUNCTION public.finish_article_month(p_article jsonb) RETURNS uuid LANGUAGE plpgsql SET search_path=public AS $$ DECLARE v_id uuid; BEGIN
+IF NOT EXISTS(SELECT 1 FROM public.article_jobs WHERE month=p_article->>'month' AND state='processing') THEN RAISE EXCEPTION 'Article task is not processing'; END IF;
+INSERT INTO public.articles(month,slug,title,excerpt,seo_description,content,status,publish_at) VALUES(p_article->>'month',p_article->>'slug',p_article->>'title',p_article->>'excerpt',p_article->>'seo_description',p_article->'content',p_article->>'status',(p_article->>'publish_at')::timestamptz) RETURNING id INTO v_id;
+UPDATE public.article_jobs SET state='completed',updated_at=now() WHERE month=p_article->>'month'; RETURN v_id; END; $$;
+REVOKE ALL ON FUNCTION public.finish_article_month(jsonb) FROM public,anon,authenticated; GRANT EXECUTE ON FUNCTION public.finish_article_month(jsonb) TO service_role;

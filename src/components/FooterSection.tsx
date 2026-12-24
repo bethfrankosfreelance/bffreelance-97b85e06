@@ -55,6 +55,9 @@ const FooterSection = () => {
             Learn more about Beth
           </a>
           <div>
+            <Link to="/articles" className="inline-block mt-3 font-body text-xs text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground">Articles</Link>
+          </div>
+          <div>
             <Link
               to="/websites"
               className="inline-block mt-3 font-body text-xs text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground transition-colors"

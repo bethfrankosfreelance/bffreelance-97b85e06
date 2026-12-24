@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798102311775,
+      "tag": "0000_monthly_articles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798102617604,
+      "tag": "0001_atomic_article_completion",
+      "breakpoints": true
+    }
+  ]
+}
