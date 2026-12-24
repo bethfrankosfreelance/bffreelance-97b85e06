@@ -28,25 +28,26 @@ const HeroSection = () => {
         </h1>
         <div className="w-16 h-px bg-accent mx-auto mb-8 animate-fade-in-up" style={{ animationDelay: "0.3s" }} />
         <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-          Streamline operations, cut the bottlenecks, and build the structure your business needs to scale — without adding more chaos to your week.
+          Streamline operations, fix broken workflows, and use AI where it saves time — without adding more chaos to your week.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6 animate-fade-in-up" style={{ animationDelay: "0.5s" }}>
           <Link
             to="/book"
             className="inline-block px-8 py-3.5 bg-primary text-primary-foreground font-body text-sm tracking-widest uppercase rounded-sm hover:opacity-90 transition-opacity"
           >
-            Book a 15-Minute Strategy Call
+            Book an Operations Audit
           </Link>
-          <Link
-            to="/websites#packages"
+          <a
+            href="#services"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+            }}
             className="inline-block px-8 py-3.5 border border-primary/30 text-foreground font-body text-sm tracking-widest uppercase rounded-sm hover:bg-primary/5 transition-colors"
           >
-            See Website Packages
-          </Link>
+            Explore Services
+          </a>
         </div>
-        <p className="font-body text-sm text-muted-foreground/80 max-w-xl mx-auto animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
-          Need a stronger website but not ready to book a call yet? Review the options, see what is included, and choose the level of support that fits your business best.
-        </p>
 
       </div>
     </section>
