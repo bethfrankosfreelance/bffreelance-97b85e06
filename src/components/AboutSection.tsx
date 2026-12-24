@@ -11,10 +11,10 @@ const AboutSection = () => {
           <span className="italic">stronger execution.</span>
         </h2>
         <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-          Beth Frankos is a business builder and consultant who has spent years helping owners cut through operational chaos, tighten execution, and get real momentum back in the business. Her work spans growing companies, contractor teams, and mission-driven organizations that need structure fast.
+          Beth Frankos brings executive operations leadership experience and doctoral-level research in business strategy and organizational efficiency. She designs simple, low-friction systems that reduce cognitive load for founders and their teams.
         </p>
         <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed">
-          If you want practical support, honest insight, and a clear path from scattered effort to stronger results — this is where it starts.
+          Her approach is practical: map the work, remove unnecessary steps, and make responsibilities clear. You get honest guidance and systems your team can use without adding more complexity.
         </p>
       </div>
     </section>
