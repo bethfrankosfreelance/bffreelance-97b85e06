@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
-import headshot from "@/assets/headshot.jpg";
+import headshot from "@/assets/beth-portrait.jpg.asset.json";
 
 const HeroSection = () => {
   return (
@@ -16,7 +16,7 @@ const HeroSection = () => {
         </p>
         <div className="flex justify-center mb-8 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           <img
-            src={headshot}
+            src={headshot.url}
             alt="Beth Frankos"
             className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-lg ring-4 ring-background"
           />
