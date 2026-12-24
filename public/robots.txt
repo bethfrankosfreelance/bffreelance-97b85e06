@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bffreelance.lovable.app/sitemap.xml
+Sitemap: https://bffreelance.org/sitemap.xml

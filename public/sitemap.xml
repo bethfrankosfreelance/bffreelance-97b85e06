@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bffreelance.lovable.app/</loc>
+    <loc>https://bffreelance.org/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bffreelance.lovable.app/websites</loc>
+    <loc>https://bffreelance.org/websites</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bffreelance.lovable.app/book</loc>
+    <loc>https://bffreelance.org/book</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bffreelance.lovable.app/payments</loc>
+    <loc>https://bffreelance.org/payments</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
